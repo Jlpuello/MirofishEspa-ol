@@ -3,17 +3,17 @@ import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDhuNaTuiW-7Vd5t6xoGipuW0-s0j10kyk",
-  authDomain: "mirofishunitecnar.firebaseapp.com",
-  projectId: "mirofishunitecnar",
-  storageBucket: "mirofishunitecnar.firebasestorage.app",
-  messagingSenderId: "830405976965",
-  appId: "1:830405976965:web:72d079a499f5327f8b5aec",
-  measurementId: "G-5W5L7DN5E8"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || "",
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || ""
 };
 
 // Dominio institucional autorizado
-export const ALLOWED_DOMAIN = "@unitecnar.edu.co";
+export const ALLOWED_DOMAIN = import.meta.env.VITE_ALLOWED_DOMAIN || "@unitecnar.edu.co";
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
@@ -22,5 +22,5 @@ export const db = getFirestore(app);
 
 // Configurar Google Auth para sugerir el dominio institucional
 googleProvider.setCustomParameters({
-  hd: "unitecnar.edu.co"
+  hd: import.meta.env.VITE_ALLOWED_DOMAIN_HD || "unitecnar.edu.co"
 });
