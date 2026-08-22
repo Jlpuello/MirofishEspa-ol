@@ -1,0 +1,44 @@
+services:
+  # Servidor Redis liviano (v7 Alpine)
+  redis:
+    image: redis:7-alpine
+    container_name: mirofish-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - mirofish-net
+
+  # Aplicación MiroFish (Backend Flask + Frontend Vite)
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mirofish-app
+    restart: always
+    ports:
+      - "5000:5000"  # Backend API
+      - "5173:5173"  # Frontend SPA
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - FLASK_ENV=development
+      - FLASK_PORT=5000
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Bind Mount para desarrollo en vivo en caliente (hot reload)
+      - ./:/app
+      - /app/node_modules
+      - /app/backend/venv
+    depends_on:
+      - redis
+    networks:
+      - mirofish-net
+
+networks:
+  mirofish-net:
+    driver: bridge
+
+volumes:
+  redis_data:

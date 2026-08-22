@@ -1,0 +1,15 @@
+curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent" \
+  -H "x-goog-api-key:AIzaSyAQNiafmvyrZ62gjh_jBBvSVyxKOFzB_Tc \
+  -H 'Content-Type: application/json' \
+  -X POST \
+  -d '{
+    "contents": [
+      {
+        "parts": [
+          {
+            "text": "hola"
+          }
+        ]
+      }
+    ]
+  }'

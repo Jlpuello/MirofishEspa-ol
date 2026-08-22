@@ -1,0 +1,1 @@
+Simula una evolución social de 20 rondas. Los agentes deben debatir el futuro del Nodo Nexus. Introduce un evento inesperado en la ronda 5: una tormenta eléctrica que inutiliza los generadores de respaldo de los hospitales. Predice si habrá una insurrección civil o un acuerdo técnico.
